@@ -1,0 +1,3 @@
+# Ignore dependencies and virtual environments
+node_modules/
+.venv/
