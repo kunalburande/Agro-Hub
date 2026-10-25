@@ -14,6 +14,7 @@ import { Picker } from '@react-native-picker/picker';
 import * as ImagePicker from 'expo-image-picker';
 import { AuthContext } from '../../context/AuthContext';
 import axios from 'axios';
+import { API_CONFIG } from '../../config';
 
 const AddProduct = ({ navigation }) => {
   const { userInfo, userToken } = useContext(AuthContext);
@@ -127,7 +128,7 @@ const AddProduct = ({ navigation }) => {
 
       // Send request to add product
       const response = await axios.post(
-        'http://10.0.2.2:5000/api/products',
+        `${API_CONFIG.BASE_URL}/products`,
         formData,
         config
       );

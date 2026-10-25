@@ -7,10 +7,9 @@ import NotificationBell from '../components/NotificationBell';
 
 // Screens
 import FarmerDashboard from '../screens/farmer/FarmerDashboard';
-import ConsumerDashboard from '../screens/consumer/ConsumerDashboard';
-import StorageDashboard from '../screens/storage/StorageDashboard';
+import MarketplaceScreen from '../screens/consumer/MarketplaceScreen';
+import FacilityDashboard from '../screens/facility/FacilityDashboard';
 import ProfileScreen from '../screens/ProfileScreen';
-import MarketplaceScreen from '../screens/MarketplaceScreen';
 import NotificationScreen from '../screens/NotificationScreen';
 
 const Tab = createBottomTabNavigator();
@@ -23,12 +22,11 @@ const MainApp = () => {
     switch (userInfo?.user_type) {
       case 'farmer':
         return FarmerDashboard;
-      case 'consumer':
-        return ConsumerDashboard;
       case 'storage_facility':
-        return StorageDashboard;
+        return FacilityDashboard;
+      case 'consumer':
       default:
-        return ConsumerDashboard;
+        return MarketplaceScreen;
     }
   };
 

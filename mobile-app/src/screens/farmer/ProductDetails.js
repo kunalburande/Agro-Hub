@@ -12,6 +12,7 @@ import {
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import { AuthContext } from '../../context/AuthContext';
 import axios from 'axios';
+import { API_CONFIG } from '../../config';
 
 const ProductDetails = ({ route, navigation }) => {
   const { product } = route.params;
@@ -41,7 +42,7 @@ const ProductDetails = ({ route, navigation }) => {
       };
 
       await axios.delete(
-        `http://10.0.2.2:5000/api/products/${product._id}`,
+        `${API_CONFIG.BASE_URL}/products/${product._id}`,
         config
       );
 

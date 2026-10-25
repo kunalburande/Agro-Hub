@@ -11,6 +11,7 @@ import {
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import { AuthContext } from '../../context/AuthContext';
 import axios from 'axios';
+import { API_CONFIG } from '../../config';
 
 const StorageTracking = ({ navigation }) => {
   const { userInfo, userToken } = useContext(AuthContext);
@@ -31,14 +32,14 @@ const StorageTracking = ({ navigation }) => {
 
       // Fetch all storage facilities
       const facilitiesResponse = await axios.get(
-        'http://10.0.2.2:5000/api/storage-facilities',
+        `${API_CONFIG.BASE_URL}/storage-facilities`,
         config
       );
       setStorageFacilities(facilitiesResponse.data);
 
       // Fetch farmer's products that are in storage
       const productsResponse = await axios.get(
-        `http://10.0.2.2:5000/api/products?farmer_id=${userInfo.id}&in_storage=true`,
+        `${API_CONFIG.BASE_URL}/products?farmer_id=${userInfo.id}&in_storage=true`,
         config
       );
       setStoredProducts(productsResponse.data);

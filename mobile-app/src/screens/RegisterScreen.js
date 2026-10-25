@@ -1,124 +1,232 @@
-import React, { useState, useContext } from 'react';
-import { View, Text, TextInput, TouchableOpacity, StyleSheet, ScrollView, ActivityIndicator } from 'react-native';
-import { AuthContext } from '../context/AuthContext';
+import React, { useState } from 'react';
+import { View, Text, TextInput, TouchableOpacity, StyleSheet, ScrollView, ActivityIndicator, KeyboardAvoidingView, Platform, Alert } from 'react-native';
+import { useAuth } from '../context/AuthContext';
 
 const RegisterScreen = ({ navigation }) => {
   const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [password, setPassword] = useState('');
   const [location, setLocation] = useState('');
   const [userType, setUserType] = useState('consumer');
-  const { register, isLoading } = useContext(AuthContext);
+  
+  // Farmer specific fields
+  const [farmSize, setFarmSize] = useState('');
+  const [cropTypes, setCropTypes] = useState('');
+  
+  // Storage facility specific fields
+  const [storageCapacity, setStorageCapacity] = useState('');
+  const [storageType, setStorageType] = useState('');
+  
+  // Consumer specific fields
+  const [preferredPaymentMethod, setPreferredPaymentMethod] = useState('');
+  
+  const { register, isLoading } = useAuth();
 
   const handleRegister = () => {
+    // Base user data
     const userData = {
       name,
+      email,
       phone,
       password,
       location,
       user_type: userType
     };
+    
+    // Add user type specific data
+    if (userType === 'farmer') {
+      userData.farm_size = farmSize;
+      userData.crop_types = cropTypes;
+    } else if (userType === 'storage_facility') {
+      userData.storage_capacity = storageCapacity;
+      userData.storage_type = storageType;
+    } else if (userType === 'consumer') {
+      userData.preferred_payment_method = preferredPaymentMethod;
+    }
+    
     register(userData);
   };
 
-  return (
-    <ScrollView style={styles.container}>
-      <Text style={styles.title}>Create Account</Text>
+  // Render common fields for all user types
+  const renderCommonFields = () => (
+    <>
+      <TextInput
+        style={styles.input}
+        placeholder="Full Name"
+        value={name}
+        onChangeText={setName}
+      />
       
-      <View style={styles.formContainer}>
-        <TextInput
-          style={styles.input}
-          placeholder="Full Name"
-          value={name}
-          onChangeText={setName}
-        />
+      <TextInput
+        style={styles.input}
+        placeholder="Email Address"
+        keyboardType="email-address"
+        autoCapitalize="none"
+        value={email}
+        onChangeText={setEmail}
+      />
+      
+      <TextInput
+        style={styles.input}
+        placeholder="Phone Number"
+        keyboardType="phone-pad"
+        value={phone}
+        onChangeText={setPhone}
+      />
+      
+      <TextInput
+        style={styles.input}
+        placeholder="Password"
+        secureTextEntry
+        value={password}
+        onChangeText={setPassword}
+      />
+      
+      <TextInput
+        style={styles.input}
+        placeholder="Location"
+        value={location}
+        onChangeText={setLocation}
+      />
+    </>
+  );
+
+  // Render farmer specific fields
+  const renderFarmerFields = () => (
+    <>
+      <Text style={styles.fieldGroupTitle}>Farmer Details</Text>
+      <TextInput
+        style={styles.input}
+        placeholder="Farm Size (in acres)"
+        keyboardType="numeric"
+        value={farmSize}
+        onChangeText={setFarmSize}
+      />
+      
+      <TextInput
+        style={styles.input}
+        placeholder="Crop Types (comma separated)"
+        value={cropTypes}
+        onChangeText={setCropTypes}
+      />
+    </>
+  );
+
+  // Render storage facility specific fields
+  const renderStorageFacilityFields = () => (
+    <>
+      <Text style={styles.fieldGroupTitle}>Storage Facility Details</Text>
+      <TextInput
+        style={styles.input}
+        placeholder="Storage Capacity (in tons)"
+        keyboardType="numeric"
+        value={storageCapacity}
+        onChangeText={setStorageCapacity}
+      />
+      
+      <TextInput
+        style={styles.input}
+        placeholder="Storage Type (cold, dry, etc.)"
+        value={storageType}
+        onChangeText={setStorageType}
+      />
+    </>
+  );
+
+  // Render consumer specific fields
+  const renderConsumerFields = () => (
+    <>
+      <Text style={styles.fieldGroupTitle}>Consumer Details</Text>
+      <TextInput
+        style={styles.input}
+        placeholder="Preferred Payment Method"
+        value={preferredPaymentMethod}
+        onChangeText={setPreferredPaymentMethod}
+      />
+    </>
+  );
+
+  return (
+    <KeyboardAvoidingView
+      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      style={{ flex: 1 }}
+    >
+      <ScrollView style={styles.container}>
+        <Text style={styles.title}>Create Account</Text>
         
-        <TextInput
-          style={styles.input}
-          placeholder="Phone Number"
-          keyboardType="phone-pad"
-          value={phone}
-          onChangeText={setPhone}
-        />
-        
-        <TextInput
-          style={styles.input}
-          placeholder="Password"
-          secureTextEntry
-          value={password}
-          onChangeText={setPassword}
-        />
-        
-        <TextInput
-          style={styles.input}
-          placeholder="Location"
-          value={location}
-          onChangeText={setLocation}
-        />
-        
-        <Text style={styles.sectionTitle}>I am a:</Text>
-        <View style={styles.userTypeContainer}>
-          <TouchableOpacity 
-            style={[
-              styles.userTypeButton, 
-              userType === 'farmer' && styles.selectedUserType
-            ]}
-            onPress={() => setUserType('farmer')}
-          >
-            <Text style={[
-              styles.userTypeText,
-              userType === 'farmer' && styles.selectedUserTypeText
-            ]}>Farmer</Text>
-          </TouchableOpacity>
+        <View style={styles.formContainer}>
+          <Text style={styles.sectionTitle}>I am a:</Text>
+          <View style={styles.userTypeContainer}>
+            <TouchableOpacity 
+              style={[
+                styles.userTypeButton, 
+                userType === 'farmer' && styles.selectedUserType
+              ]}
+              onPress={() => setUserType('farmer')}
+            >
+              <Text style={[
+                styles.userTypeText,
+                userType === 'farmer' && styles.selectedUserTypeText
+              ]}>Farmer</Text>
+            </TouchableOpacity>
+            
+            <TouchableOpacity 
+              style={[
+                styles.userTypeButton, 
+                userType === 'consumer' && styles.selectedUserType
+              ]}
+              onPress={() => setUserType('consumer')}
+            >
+              <Text style={[
+                styles.userTypeText,
+                userType === 'consumer' && styles.selectedUserTypeText
+              ]}>Consumer</Text>
+            </TouchableOpacity>
+            
+            <TouchableOpacity 
+              style={[
+                styles.userTypeButton, 
+                userType === 'storage_facility' && styles.selectedUserType
+              ]}
+              onPress={() => setUserType('storage_facility')}
+            >
+              <Text style={[
+                styles.userTypeText,
+                userType === 'storage_facility' && styles.selectedUserTypeText
+              ]}>Storage Facility</Text>
+            </TouchableOpacity>
+          </View>
           
-          <TouchableOpacity 
-            style={[
-              styles.userTypeButton, 
-              userType === 'consumer' && styles.selectedUserType
-            ]}
-            onPress={() => setUserType('consumer')}
-          >
-            <Text style={[
-              styles.userTypeText,
-              userType === 'consumer' && styles.selectedUserTypeText
-            ]}>Consumer</Text>
-          </TouchableOpacity>
+          <Text style={styles.sectionTitle}>Account Information</Text>
+          {renderCommonFields()}
           
-          <TouchableOpacity 
-            style={[
-              styles.userTypeButton, 
-              userType === 'storage_facility' && styles.selectedUserType
-            ]}
-            onPress={() => setUserType('storage_facility')}
-          >
-            <Text style={[
-              styles.userTypeText,
-              userType === 'storage_facility' && styles.selectedUserTypeText
-            ]}>Storage Facility</Text>
-          </TouchableOpacity>
+          {userType === 'farmer' && renderFarmerFields()}
+          {userType === 'storage_facility' && renderStorageFacilityFields()}
+          {userType === 'consumer' && renderConsumerFields()}
+          
+          {isLoading ? (
+            <ActivityIndicator size="large" color="#4CAF50" style={styles.loader} />
+          ) : (
+            <TouchableOpacity 
+              style={styles.registerButton} 
+              onPress={handleRegister}
+            >
+              <Text style={styles.buttonText}>Register</Text>
+            </TouchableOpacity>
+          )}
         </View>
         
-        {isLoading ? (
-          <ActivityIndicator size="large" color="#4CAF50" />
-        ) : (
-          <TouchableOpacity 
-            style={styles.registerButton} 
-            onPress={handleRegister}
-          >
-            <Text style={styles.buttonText}>Register</Text>
+        <View style={styles.footer}>
+          <Text style={styles.footerText}>Already have an account?</Text>
+          <TouchableOpacity onPress={() => navigation.navigate('Login')}>
+            <Text style={styles.loginText}>Login</Text>
           </TouchableOpacity>
-        )}
-      </View>
-      
-      <View style={styles.footer}>
-        <Text style={styles.footerText}>Already have an account?</Text>
-        <TouchableOpacity onPress={() => navigation.navigate('Login')}>
-          <Text style={styles.loginText}>Login</Text>
-        </TouchableOpacity>
-      </View>
-    </ScrollView>
+        </View>
+      </ScrollView>
+    </KeyboardAvoidingView>
   );
-};
+}; 
 
 const styles = StyleSheet.create({
   container: {

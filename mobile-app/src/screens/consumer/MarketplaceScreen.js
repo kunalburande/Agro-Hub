@@ -12,6 +12,7 @@ import {
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import { AuthContext } from '../../context/AuthContext';
 import axios from 'axios';
+import { API_CONFIG } from '../../config';
 
 const MarketplaceScreen = ({ navigation }) => {
   const { userToken } = useContext(AuthContext);
@@ -46,7 +47,7 @@ const MarketplaceScreen = ({ navigation }) => {
       };
 
       const response = await axios.get(
-        'http://10.0.2.2:5000/api/products?status=available',
+        `${API_CONFIG.BASE_URL}/products?status=available`,
         config
       );
       setProducts(response.data);

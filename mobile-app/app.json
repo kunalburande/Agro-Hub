@@ -1,0 +1,50 @@
+{
+  "expo": {
+    "name": "AgroHub",
+    "slug": "agrohub",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.agrohub.app",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Allow AgroHub to access your camera to take product photos.",
+        "NSPhotoLibraryUsageDescription": "Allow AgroHub to access your photos to upload product images.",
+        "NSLocationWhenInUseUsageDescription": "Allow AgroHub to use your location to find nearby storage facilities.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "Allow AgroHub to use your location to find nearby storage facilities."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#FFFFFF"
+      },
+      "package": "com.agrohub.app",
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_COARSE_LOCATION"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-image-picker",
+      "expo-location"
+    ],
+    "sdkVersion": "51.0.0"
+  }
+}

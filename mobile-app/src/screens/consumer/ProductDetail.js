@@ -12,6 +12,7 @@ import {
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import { AuthContext } from '../../context/AuthContext';
 import axios from 'axios';
+import { API_CONFIG } from '../../config';
 
 const ProductDetail = ({ route, navigation }) => {
   const { product } = route.params;
@@ -48,7 +49,7 @@ const ProductDetail = ({ route, navigation }) => {
       };
 
       const response = await axios.post(
-        'http://10.0.2.2:5000/api/cart',
+        `${API_CONFIG.BASE_URL}/cart`,
         cartItem,
         config
       );

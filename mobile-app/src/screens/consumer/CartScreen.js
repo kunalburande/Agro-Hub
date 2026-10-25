@@ -12,6 +12,7 @@ import {
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import { AuthContext } from '../../context/AuthContext';
 import axios from 'axios';
+import { API_CONFIG } from '../../config';
 
 const CartScreen = ({ navigation }) => {
   const { userInfo, userToken } = useContext(AuthContext);
@@ -40,7 +41,7 @@ const CartScreen = ({ navigation }) => {
       };
 
       const response = await axios.get(
-        `http://10.0.2.2:5000/api/cart?consumer_id=${userInfo.id}`,
+        `${API_CONFIG.BASE_URL}/cart?consumer_id=${userInfo.id}`,
         config
       );
       setCartItems(response.data);
@@ -69,7 +70,7 @@ const CartScreen = ({ navigation }) => {
       };
 
       await axios.put(
-        `http://10.0.2.2:5000/api/cart/${itemId}`,
+        `${API_CONFIG.BASE_URL}/cart/${itemId}`,
         { quantity: newQuantity },
         config
       );
@@ -93,7 +94,7 @@ const CartScreen = ({ navigation }) => {
       };
 
       await axios.delete(
-        `http://10.0.2.2:5000/api/cart/${itemId}`,
+        `${API_CONFIG.BASE_URL}/cart/${itemId}`,
         config
       );
 

@@ -12,6 +12,7 @@ import {
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import { AuthContext } from '../../context/AuthContext';
 import axios from 'axios';
+import { API_CONFIG } from '../../config';
 
 const CheckoutScreen = ({ route, navigation }) => {
   const { products } = route.params;
@@ -52,7 +53,7 @@ const CheckoutScreen = ({ route, navigation }) => {
 
       // Create order
       const response = await axios.post(
-        'http://10.0.2.2:5000/api/orders',
+        `${API_CONFIG.BASE_URL}/orders`,
         orderData,
         config
       );
@@ -64,7 +65,7 @@ const CheckoutScreen = ({ route, navigation }) => {
         // Delete cart items
         await Promise.all(
           cartItemIds.map(id => 
-            axios.delete(`http://10.0.2.2:5000/api/cart/${id}`, config)
+            axios.delete(`${API_CONFIG.BASE_URL}/cart/${id}`, config)
           )
         );
       }

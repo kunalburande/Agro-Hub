@@ -3,6 +3,7 @@ import { View, Text, StyleSheet, FlatList, TouchableOpacity, Alert } from 'react
 import { AuthContext } from '../../context/AuthContext';
 import axios from 'axios';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import { API_CONFIG } from '../../config';
 
 const FarmerDashboard = ({ navigation }) => {
   const { userInfo, userToken } = useContext(AuthContext);
@@ -29,14 +30,14 @@ const FarmerDashboard = ({ navigation }) => {
 
       // Fetch farmer's products
       const productsResponse = await axios.get(
-        'http://10.0.2.2:5000/api/products?farmer_id=' + userInfo.id,
+        `${API_CONFIG.BASE_URL}/products?farmer_id=${userInfo.id}`,
         config
       );
       setProducts(productsResponse.data);
 
       // Fetch farmer's orders
       const ordersResponse = await axios.get(
-        'http://10.0.2.2:5000/api/orders',
+        `${API_CONFIG.BASE_URL}/orders`,
         config
       );
       setOrders(ordersResponse.data);
